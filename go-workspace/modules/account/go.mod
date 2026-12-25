@@ -9,6 +9,7 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/mattn/go-sqlite3 v1.14.55
 	github.com/samber/do v1.6.0
+	github.com/samber/do/v2 v2.1.0
 	github.com/stretchr/testify v1.12.1
 )
 
