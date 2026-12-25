@@ -10,7 +10,8 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/google/wire v0.7.0
 	github.com/jinzhu/copier v0.4.0
-	github.com/labstack/echo/v4 v4.16.6
+	github.com/labstack/echo/v4 v4.1.11
+	github.com/labstack/echo/v5 v5.5.0
 	github.com/matryer/moq v0.8.1
 	github.com/mattn/go-sqlite3 v1.14.55
 	github.com/sqlc-dev/sqlc v1.31.1
@@ -97,6 +98,7 @@ require (
 	github.com/cznic/mathutil v0.0.0-20181122101859-297441e03548 // indirect
 	github.com/daixiang0/gci v0.13.5 // indirect
 	github.com/denis-tingaikin/go-header v0.5.0 // indirect
+	github.com/dgrijalva/jwt-go v3.2.0+incompatible // indirect
 	github.com/dustin/go-humanize v1.0.0 // indirect
 	github.com/ettle/strcase v0.2.0 // indirect
 	github.com/fatih/color v1.18.0 // indirect

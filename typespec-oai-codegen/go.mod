@@ -5,7 +5,8 @@ go 1.26.0
 require (
 	github.com/cockroachdb/errors v1.14.0
 	github.com/getkin/kin-openapi v0.154.0
-	github.com/labstack/echo/v4 v4.16.6
+	github.com/labstack/echo/v4 v4.16.0
+	github.com/labstack/echo/v5 v5.5.0
 	github.com/mattn/go-sqlite3 v1.14.55
 	github.com/oapi-codegen/echo-middleware v1.2.1
 	github.com/oapi-codegen/runtime v1.10.0
