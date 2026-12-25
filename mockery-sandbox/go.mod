@@ -6,14 +6,14 @@ toolchain go1.27.5
 
 require (
 	github.com/stretchr/testify v1.12.1
-	github.com/vektra/mockery/v2 v2.53.8
+	github.com/vektra/mockery/v3 v3.9.2
 )
 
 require (
 	github.com/chigopher/pathlib v0.19.1 // indirect
 	github.com/fsnotify/fsnotify v1.9.0 // indirect
 	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
-	github.com/huandu/xstrings v1.4.0 // indirect
+	github.com/huandu/xstrings v1.5.0 // indirect
 	github.com/iancoleman/strcase v0.3.0 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
 	github.com/jinzhu/copier v0.4.0 // indirect
