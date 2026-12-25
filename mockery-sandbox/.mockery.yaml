@@ -1,1 +1,9 @@
-with-expecter: True
+dir: '{{.InterfaceDir}}/mocks'
+filename: '{{.InterfaceName}}.go'
+structname: '{{.InterfaceName}}'
+pkgname: mocks
+template: testify
+packages:
+  mockery-sandbox/app/domain/repository:
+    interfaces:
+      UserRepository:
