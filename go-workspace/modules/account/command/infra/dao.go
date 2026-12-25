@@ -6,14 +6,14 @@ import (
 
 	"go-workspace-module-account/command/domain"
 
-	"github.com/samber/do"
+	"github.com/samber/do/v2"
 )
 
 type dao struct {
 	db *sql.DB
 }
 
-func NewDao(i *do.Injector) (domain.Repository, error) {
+func NewDao(i do.Injector) (domain.Repository, error) {
 	return &dao{
 		db: do.MustInvoke[*sql.DB](i),
 	}, nil

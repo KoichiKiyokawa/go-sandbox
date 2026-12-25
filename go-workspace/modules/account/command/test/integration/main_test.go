@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/danielgtaylor/huma/v2/humatest"
-	"github.com/samber/do"
+	"github.com/samber/do/v2"
 	"github.com/stretchr/testify/assert"
 )
 

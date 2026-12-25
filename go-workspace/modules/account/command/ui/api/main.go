@@ -7,7 +7,7 @@ import (
 
 	"braces.dev/errtrace"
 	"github.com/danielgtaylor/huma/v2"
-	"github.com/samber/do"
+	"github.com/samber/do/v2"
 )
 
 type Handler struct {
@@ -15,7 +15,7 @@ type Handler struct {
 	accountRepository domain.Repository
 }
 
-func NewHandler(i *do.Injector) (*Handler, error) {
+func NewHandler(i do.Injector) (*Handler, error) {
 	return &Handler{
 		api:               do.MustInvoke[huma.API](i),
 		accountRepository: do.MustInvoke[domain.Repository](i),
