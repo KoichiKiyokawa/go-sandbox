@@ -3,7 +3,6 @@ package dao
 import (
 	"bulletproof-go/gen/queries"
 	"context"
-	"database/sql"
 	"testing"
 
 	"github.com/davecgh/go-spew/spew"
@@ -19,8 +18,8 @@ func TestDAO_GetUser(t *testing.T) {
 	WithTx(func(q *queries.Queries) {
 		created, err := q.CreateUser(ctx, queries.CreateUserParams{
 			ID:    uuid.New().String(),
-			Name:  sql.NullString{String: "test1", Valid: true},
-			Email: sql.NullString{String: "test1@example.com", Valid: true},
+			Name:  new("test1"),
+			Email: new("test1@example.com"),
 		})
 		if err != nil {
 			t.Error(err)
@@ -33,8 +32,8 @@ func TestDAO_GetUser(t *testing.T) {
 		assert.NoError(t, err)
 		assert.Equal(t, queries.User{
 			ID:    created.ID,
-			Name:  sql.NullString{String: "test1", Valid: true},
-			Email: sql.NullString{String: "test1@example.com", Valid: true},
+			Name:  new("test1"),
+			Email: new("test1@example.com"),
 		},
 			got)
 	})
