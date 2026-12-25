@@ -1,9 +1,10 @@
 package main
 
 import (
-	"gqlgen-prisma/db"
-	"gqlgen-prisma/graph"
-	"gqlgen-prisma/resolver"
+	"gqlgen-gorm-gen/graph"
+	"gqlgen-gorm-gen/infra/db"
+	"gqlgen-gorm-gen/infra/db/query"
+	"gqlgen-gorm-gen/resolver"
 	"log"
 	"net/http"
 	"os"
@@ -20,18 +21,12 @@ func main() {
 		port = defaultPort
 	}
 
-	client := db.NewClient()
-	if err := client.Prisma.Connect(); err != nil {
+	gormdb, err := db.Open("dev.db")
+	if err != nil {
 		panic(err)
 	}
 
-	defer func() {
-		if err := client.Prisma.Disconnect(); err != nil {
-			panic(err)
-		}
-	}()
-
-	srv := handler.NewDefaultServer(graph.NewExecutableSchema(graph.Config{Resolvers: resolver.NewResolver(client)}))
+	srv := handler.NewDefaultServer(graph.NewExecutableSchema(graph.Config{Resolvers: resolver.NewResolver(query.Use(gormdb))}))
 
 	http.Handle("/", playground.Handler("GraphQL playground", "/graphql"))
 	http.Handle("/graphql", srv)

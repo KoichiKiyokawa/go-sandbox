@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"fmt"
 	"net/http"
 	"time"
@@ -39,7 +40,9 @@ func main() {
 
 		// Tell the CLI how to start your router.
 		hooks.OnStart(func() {
-			must(server.ListenAndServe())
+			if err := server.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
+				must(err)
+			}
 		})
 
 		// Tell the CLI how to stop your server.

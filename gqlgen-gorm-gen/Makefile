@@ -1,16 +1,13 @@
-run-with-log:
-	LOG_QUERIES=y PHOTON_GO_LOG=info go run cmd/api/main.go
+run:
+	go run cmd/api/main.go
 
 generate:
-	@go run github.com/steebchen/prisma-client-go generate
-
-db-push:
-	@go run github.com/steebchen/prisma-client-go db push
+	@go run cmd/gen/main.go
+	@go generate ./...
 
 seed:
 	@go run script/seed.go
 
 reset-and-seed:
 	@rm -rf dev.db
-	@make db-push
 	@make seed

@@ -7,40 +7,57 @@ package resolver
 
 import (
 	"context"
-	"gqlgen-prisma/db"
-	"gqlgen-prisma/graph"
-	"gqlgen-prisma/graph/model"
+	"gqlgen-gorm-gen/graph"
+	"gqlgen-gorm-gen/graph/model"
+	"strconv"
 )
 
 // Users is the resolver for the users field.
 func (r *queryResolver) Users(ctx context.Context) ([]*model.User, error) {
-	users, err := r.db.User.FindMany().Exec(ctx)
-	res := make([]*model.User, len(users))
-	for i, u := range users {
-		res[i] = convertToUserResponse(&u)
-	}
-
-	return res, err
-}
-
-// User is the resolver for the user field.
-func (r *queryResolver) User(ctx context.Context, id string) (*model.User, error) {
-	user, err := r.db.User.FindUnique(db.User.ID.Equals(id)).Exec(ctx)
-	return convertToUserResponse(user), err
-}
-
-// Posts is the resolver for the posts field.
-func (r *userResolver) Posts(ctx context.Context, obj *model.User) ([]*model.Post, error) {
-	// FIXME: prisma-client-go doesn't support dataloader yet. cf)https://www.prisma.io/docs/guides/performance-and-optimization/query-optimization-performance#solving-n1-in-graphql-with-findunique-and-prismas-dataloader
-	u, err := r.db.User.FindUnique(db.User.ID.Equals(obj.ID)).With(db.User.Posts.Fetch()).Exec(ctx)
+	users, err := r.query.User.WithContext(ctx).Find()
 	if err != nil {
 		return nil, err
 	}
 
-	posts := u.Posts()
+	res := make([]*model.User, len(users))
+	for i, u := range users {
+		res[i] = convertToUserResponse(u)
+	}
+
+	return res, nil
+}
+
+// User is the resolver for the user field.
+func (r *queryResolver) User(ctx context.Context, id string) (*model.User, error) {
+	userID, err := strconv.Atoi(id)
+	if err != nil {
+		return nil, err
+	}
+
+	user, err := r.query.User.WithContext(ctx).Where(r.query.User.ID.Eq(userID)).First()
+	if err != nil {
+		return nil, err
+	}
+
+	return convertToUserResponse(user), nil
+}
+
+// Posts is the resolver for the posts field.
+func (r *userResolver) Posts(ctx context.Context, obj *model.User) ([]*model.Post, error) {
+	userID, err := strconv.Atoi(obj.ID)
+	if err != nil {
+		return nil, err
+	}
+
+	// FIXME: N+1. Use a dataloader to batch these queries.
+	posts, err := r.query.Post.WithContext(ctx).Where(r.query.Post.AuthorID.Eq(userID)).Find()
+	if err != nil {
+		return nil, err
+	}
+
 	res := make([]*model.Post, len(posts))
 	for i, p := range posts {
-		res[i] = convertToPostResponse(&p)
+		res[i] = convertToPostResponse(p, obj)
 	}
 	return res, nil
 }

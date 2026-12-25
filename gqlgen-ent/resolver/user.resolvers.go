@@ -10,21 +10,18 @@ import (
 	"fmt"
 	"gqlgen-ent/ent"
 	"gqlgen-ent/graph"
+
+	"github.com/google/uuid"
 )
 
 // User is the resolver for the user field.
-func (r *queryResolver) User(ctx context.Context, id string) (*ent.User, error) {
+func (r *queryResolver) User(ctx context.Context, id uuid.UUID) (*ent.User, error) {
 	panic(fmt.Errorf("not implemented: User - user"))
 }
 
 // Users is the resolver for the users field.
 func (r *queryResolver) Users(ctx context.Context) ([]*ent.User, error) {
 	panic(fmt.Errorf("not implemented: Users - users"))
-}
-
-// ID is the resolver for the id field.
-func (r *userResolver) ID(ctx context.Context, obj *ent.User) (string, error) {
-	panic(fmt.Errorf("not implemented: ID - id"))
 }
 
 // Email is the resolver for the email field.

@@ -1,43 +1,34 @@
 package main
 
 import (
-	"context"
 	"fmt"
-	"gqlgen-prisma/db"
+	"gqlgen-gorm-gen/infra/db"
+	"gqlgen-gorm-gen/infra/db/dbmodel"
+	"gqlgen-gorm-gen/infra/db/query"
 )
 
 func main() {
-	client := db.NewClient()
-	if err := client.Prisma.Connect(); err != nil {
+	gormdb, err := db.Open("dev.db")
+	if err != nil {
 		panic(err)
 	}
 
-	defer func() {
-		if err := client.Prisma.Disconnect(); err != nil {
-			panic(err)
-		}
-	}()
-
-	ctx := context.Background()
+	q := query.Use(gormdb)
 
 	for i := 1; i <= 10; i++ {
-		user, err := client.User.CreateOne(
-			db.User.Name.Set(fmt.Sprintf("user%d", i)),
-			db.User.Email.Set(fmt.Sprintf("user%d@example.com", i)),
-		).Exec(ctx)
-		if err != nil {
-			panic(err)
+		user := &dbmodel.User{
+			Name:  fmt.Sprintf("user%d", i),
+			Email: fmt.Sprintf("user%d@example.com", i),
+		}
+		for j := 1; j <= 100; j++ {
+			user.Posts = append(user.Posts, dbmodel.Post{
+				Title:   fmt.Sprintf("post%d", j),
+				Content: fmt.Sprintf("content%d", j),
+			})
 		}
 
-		for j := 1; j <= 100; j++ {
-			_, err := client.Post.CreateOne(
-				db.Post.Title.Set(fmt.Sprintf("post%d", j)),
-				db.Post.Content.Set(fmt.Sprintf("content%d", j)),
-				db.Post.Author.Link(db.User.ID.Equals(user.ID)),
-			).Exec(ctx)
-			if err != nil {
-				panic(err)
-			}
+		if err := q.User.Create(user); err != nil {
+			panic(err)
 		}
 	}
 }

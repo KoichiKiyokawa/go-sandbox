@@ -7,19 +7,15 @@ package resolver
 
 import (
 	"context"
-	"fmt"
 	"gqlgen-ent/ent"
 	"gqlgen-ent/graph"
-)
 
-// ID is the resolver for the id field.
-func (r *postResolver) ID(ctx context.Context, obj *ent.Post) (string, error) {
-	panic(fmt.Errorf("not implemented: ID - id"))
-}
+	"github.com/google/uuid"
+)
 
 // Author is the resolver for the author field.
 func (r *postResolver) Author(ctx context.Context, obj *ent.Post) (*ent.User, error) {
-	return obj.Edges.AuthorOrErr()
+	return obj.Author(ctx)
 }
 
 // Posts is the resolver for the posts field.
@@ -28,7 +24,7 @@ func (r *queryResolver) Posts(ctx context.Context) ([]*ent.Post, error) {
 }
 
 // Post is the resolver for the post field.
-func (r *queryResolver) Post(ctx context.Context, id string) (*ent.Post, error) {
+func (r *queryResolver) Post(ctx context.Context, id uuid.UUID) (*ent.Post, error) {
 	return r.client.Post.Get(ctx, id)
 }
 
