@@ -3,18 +3,20 @@ package main
 import (
 	"database/sql"
 	"fmt"
+	"log"
 	"net"
 	"os"
+	appdb "typespec-oai-codegen/db"
 	"typespec-oai-codegen/generated"
 	"typespec-oai-codegen/generated/db"
 	"typespec-oai-codegen/handler"
 
 	_ "github.com/mattn/go-sqlite3"
 
-	echomiddleware "github.com/labstack/echo/v4/middleware"
-	middleware "github.com/oapi-codegen/echo-middleware"
+	echomiddleware "github.com/labstack/echo/v5/middleware"
+	middleware "github.com/oapi-codegen/echo-v5-middleware"
 
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 )
 
 func main() {
@@ -25,7 +27,7 @@ func main() {
 	}
 
 	e := echo.New()
-	e.Use(echomiddleware.Logger())
+	e.Use(echomiddleware.RequestLogger())
 	// Use our validation middleware to check all requests against the
 	// OpenAPI schema.
 	e.Use(middleware.OapiRequestValidator(swagger))
@@ -37,14 +39,16 @@ func main() {
 	}
 
 	queries := db.New(sqlite3)
-	h := handler.NewHandler(*queries)
+	h := handler.NewHandler(*queries, appdb.NewTransactionerImpl(sqlite3))
 
 	si := generated.NewStrictHandler(h, nil)
 	// We now register our petStore above as the handler for the interface
 	generated.RegisterHandlers(e, si)
 
 	// And we serve HTTP until the world ends.
-	e.Logger.Fatal(e.Start(net.JoinHostPort("127.0.0.1", getPort())))
+	if err := e.Start(net.JoinHostPort("127.0.0.1", getPort())); err != nil {
+		log.Fatal(err)
+	}
 }
 
 func getPort() string {

@@ -16,7 +16,7 @@ import (
 	"strings"
 
 	"github.com/getkin/kin-openapi/openapi3"
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/oapi-codegen/runtime"
 )
 
@@ -383,16 +383,16 @@ func (t *UserServiceReaddefaultJSONResponseBody) UnmarshalJSON(b []byte) error {
 type ServerInterface interface {
 
 	// (GET /api/v1/users)
-	UserServiceList(ctx echo.Context) error
+	UserServiceList(ctx *echo.Context) error
 
 	// (POST /api/v1/users)
-	UserServiceCreate(ctx echo.Context) error
+	UserServiceCreate(ctx *echo.Context) error
 
 	// (POST /api/v1/users/send-balance)
-	UserServiceSendBalance(ctx echo.Context, params UserServiceSendBalanceParams) error
+	UserServiceSendBalance(ctx *echo.Context, params UserServiceSendBalanceParams) error
 
 	// (GET /api/v1/users/{id})
-	UserServiceRead(ctx echo.Context, id string) error
+	UserServiceRead(ctx *echo.Context, id string) error
 }
 
 // ServerInterfaceWrapper converts echo contexts to parameters.
@@ -401,7 +401,7 @@ type ServerInterfaceWrapper struct {
 }
 
 // UserServiceList converts echo context to params.
-func (w *ServerInterfaceWrapper) UserServiceList(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) UserServiceList(ctx *echo.Context) error {
 	var err error
 
 	// Invoke the callback with all the unmarshaled arguments
@@ -410,7 +410,7 @@ func (w *ServerInterfaceWrapper) UserServiceList(ctx echo.Context) error {
 }
 
 // UserServiceCreate converts echo context to params.
-func (w *ServerInterfaceWrapper) UserServiceCreate(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) UserServiceCreate(ctx *echo.Context) error {
 	var err error
 
 	// Invoke the callback with all the unmarshaled arguments
@@ -419,7 +419,7 @@ func (w *ServerInterfaceWrapper) UserServiceCreate(ctx echo.Context) error {
 }
 
 // UserServiceSendBalance converts echo context to params.
-func (w *ServerInterfaceWrapper) UserServiceSendBalance(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) UserServiceSendBalance(ctx *echo.Context) error {
 	var err error
 
 	// Parameter object where we will unmarshal all parameters from the context
@@ -444,7 +444,7 @@ func (w *ServerInterfaceWrapper) UserServiceSendBalance(ctx echo.Context) error 
 }
 
 // UserServiceRead converts echo context to params.
-func (w *ServerInterfaceWrapper) UserServiceRead(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) UserServiceRead(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "id" -------------
 	var id string
@@ -463,15 +463,15 @@ func (w *ServerInterfaceWrapper) UserServiceRead(ctx echo.Context) error {
 // are present on both echo.Echo and echo.Group, since we want to allow using
 // either of them for path registration
 type EchoRouter interface {
-	CONNECT(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) *echo.Route
-	DELETE(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) *echo.Route
-	GET(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) *echo.Route
-	HEAD(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) *echo.Route
-	OPTIONS(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) *echo.Route
-	PATCH(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) *echo.Route
-	POST(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) *echo.Route
-	PUT(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) *echo.Route
-	TRACE(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) *echo.Route
+	CONNECT(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) echo.RouteInfo
+	DELETE(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) echo.RouteInfo
+	GET(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) echo.RouteInfo
+	HEAD(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) echo.RouteInfo
+	OPTIONS(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) echo.RouteInfo
+	PATCH(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) echo.RouteInfo
+	POST(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) echo.RouteInfo
+	PUT(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) echo.RouteInfo
+	TRACE(path string, h echo.HandlerFunc, m ...echo.MiddlewareFunc) echo.RouteInfo
 }
 
 // RegisterHandlersOptions configures RegisterHandlersWithOptions.
@@ -688,7 +688,7 @@ type StrictServerInterface interface {
 // StrictHandlerFunc and StrictMiddlewareFunc are type aliases rather than
 // distinct named types, so middleware written against one generated package
 // can be shared with every other generated package using the same framework.
-type StrictHandlerFunc = func(ctx echo.Context, request any) (any, error)
+type StrictHandlerFunc = func(ctx *echo.Context, request any) (any, error)
 type StrictMiddlewareFunc = func(f StrictHandlerFunc, operationID string) StrictHandlerFunc
 
 func NewStrictHandler(ssi StrictServerInterface, middlewares []StrictMiddlewareFunc) ServerInterface {
@@ -701,10 +701,10 @@ type strictHandler struct {
 }
 
 // UserServiceList operation middleware
-func (sh *strictHandler) UserServiceList(ctx echo.Context) error {
+func (sh *strictHandler) UserServiceList(ctx *echo.Context) error {
 	var request UserServiceListRequestObject
 
-	handler := func(ctx echo.Context, request any) (any, error) {
+	handler := func(ctx *echo.Context, request any) (any, error) {
 		return sh.ssi.UserServiceList(ctx.Request().Context(), request.(UserServiceListRequestObject))
 	}
 	for _, middleware := range sh.middlewares {
@@ -724,12 +724,12 @@ func (sh *strictHandler) UserServiceList(ctx echo.Context) error {
 }
 
 // UserServiceCreate operation middleware
-func (sh *strictHandler) UserServiceCreate(ctx echo.Context) error {
+func (sh *strictHandler) UserServiceCreate(ctx *echo.Context) error {
 	var request UserServiceCreateRequestObject
 
 	var body UserServiceCreateJSONRequestBody
 	var err error
-	if binder, ok := ctx.Echo().Binder.(*echo.DefaultBinder); ok {
+	if _, ok := ctx.Echo().Binder.(*echo.DefaultBinder); ok {
 		// A request validator built on kin-openapi's openapi3filter with
 		// KeepValidatedValue leaves the value it validated on the body. Bind
 		// that value, matching member names exactly, so the handler receives
@@ -737,7 +737,7 @@ func (sh *strictHandler) UserServiceCreate(ctx echo.Context) error {
 		// Otherwise bind only the request body, so that path and query
 		// parameters are not also bound into the body struct.
 		if vb, ok := ctx.Request().Body.(interface{ ValidatedValue() any }); !ok || runtime.BindJSONValue(vb.ValidatedValue(), &body) != nil {
-			err = binder.BindBody(ctx, &body)
+			err = echo.BindBody(ctx, &body)
 		}
 	} else {
 		// A custom binder is installed on the Echo instance; defer to it
@@ -750,7 +750,7 @@ func (sh *strictHandler) UserServiceCreate(ctx echo.Context) error {
 	}
 	request.Body = &body
 
-	handler := func(ctx echo.Context, request any) (any, error) {
+	handler := func(ctx *echo.Context, request any) (any, error) {
 		return sh.ssi.UserServiceCreate(ctx.Request().Context(), request.(UserServiceCreateRequestObject))
 	}
 	for _, middleware := range sh.middlewares {
@@ -770,14 +770,14 @@ func (sh *strictHandler) UserServiceCreate(ctx echo.Context) error {
 }
 
 // UserServiceSendBalance operation middleware
-func (sh *strictHandler) UserServiceSendBalance(ctx echo.Context, params UserServiceSendBalanceParams) error {
+func (sh *strictHandler) UserServiceSendBalance(ctx *echo.Context, params UserServiceSendBalanceParams) error {
 	var request UserServiceSendBalanceRequestObject
 
 	request.Params = params
 
 	var body UserServiceSendBalanceJSONRequestBody
 	var err error
-	if binder, ok := ctx.Echo().Binder.(*echo.DefaultBinder); ok {
+	if _, ok := ctx.Echo().Binder.(*echo.DefaultBinder); ok {
 		// A request validator built on kin-openapi's openapi3filter with
 		// KeepValidatedValue leaves the value it validated on the body. Bind
 		// that value, matching member names exactly, so the handler receives
@@ -785,7 +785,7 @@ func (sh *strictHandler) UserServiceSendBalance(ctx echo.Context, params UserSer
 		// Otherwise bind only the request body, so that path and query
 		// parameters are not also bound into the body struct.
 		if vb, ok := ctx.Request().Body.(interface{ ValidatedValue() any }); !ok || runtime.BindJSONValue(vb.ValidatedValue(), &body) != nil {
-			err = binder.BindBody(ctx, &body)
+			err = echo.BindBody(ctx, &body)
 		}
 	} else {
 		// A custom binder is installed on the Echo instance; defer to it
@@ -798,7 +798,7 @@ func (sh *strictHandler) UserServiceSendBalance(ctx echo.Context, params UserSer
 	}
 	request.Body = &body
 
-	handler := func(ctx echo.Context, request any) (any, error) {
+	handler := func(ctx *echo.Context, request any) (any, error) {
 		return sh.ssi.UserServiceSendBalance(ctx.Request().Context(), request.(UserServiceSendBalanceRequestObject))
 	}
 	for _, middleware := range sh.middlewares {
@@ -818,12 +818,12 @@ func (sh *strictHandler) UserServiceSendBalance(ctx echo.Context, params UserSer
 }
 
 // UserServiceRead operation middleware
-func (sh *strictHandler) UserServiceRead(ctx echo.Context, id string) error {
+func (sh *strictHandler) UserServiceRead(ctx *echo.Context, id string) error {
 	var request UserServiceReadRequestObject
 
 	request.Id = id
 
-	handler := func(ctx echo.Context, request any) (any, error) {
+	handler := func(ctx *echo.Context, request any) (any, error) {
 		return sh.ssi.UserServiceRead(ctx.Request().Context(), request.(UserServiceReadRequestObject))
 	}
 	for _, middleware := range sh.middlewares {
