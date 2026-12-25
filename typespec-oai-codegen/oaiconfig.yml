@@ -3,5 +3,5 @@ generate:
   models: true
   embedded-spec: true
   strict-server: true
-  echo-server: true
+  echo5-server: true
 output: generated/server.gen.go
