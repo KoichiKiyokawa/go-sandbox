@@ -25,4 +25,4 @@ tasks:
 
   sql:gen:
     desc: "Generate go codes from sql"
-    cmd: go run github.com/kyleconroy/sqlc/cmd/sqlc generate
+    cmd: go run github.com/sqlc-dev/sqlc/cmd/sqlc generate

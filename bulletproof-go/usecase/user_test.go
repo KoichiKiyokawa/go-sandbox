@@ -4,7 +4,6 @@ import (
 	"bulletproof-go/gen/queries"
 	"bulletproof-go/graph/model"
 	"context"
-	"database/sql"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -22,8 +21,8 @@ func Test_userUseCase_FindAll(t *testing.T) {
 			q: &QuerierMock{
 				GetUsersFunc: func(ctx context.Context) ([]queries.User, error) {
 					return []queries.User{
-						{ID: "1", Name: sql.NullString{String: "test1", Valid: true}, Email: sql.NullString{String: "test1@example.com", Valid: true}},
-						{ID: "2", Name: sql.NullString{String: "test2", Valid: true}, Email: sql.NullString{String: "test2@example.com", Valid: true}},
+						{ID: "1", Name: new("test1"), Email: new("test1@example.com")},
+						{ID: "2", Name: new("test2"), Email: new("test2@example.com")},
 					}, nil
 				},
 			},

@@ -8,18 +8,22 @@ import (
 	"github.com/99designs/gqlgen/graphql"
 )
 
-func (po *Post) Author(ctx context.Context) (*User, error) {
-	result, err := po.Edges.AuthorOrErr()
+func (_m *Post) Author(ctx context.Context) (*User, error) {
+	result, err := _m.Edges.AuthorOrErr()
 	if IsNotLoaded(err) {
-		result, err = po.QueryAuthor().Only(ctx)
+		result, err = _m.QueryAuthor().Only(ctx)
 	}
 	return result, MaskNotFound(err)
 }
 
-func (u *User) Posts(ctx context.Context) ([]*Post, error) {
-	result, err := u.NamedPosts(graphql.GetFieldContext(ctx).Field.Alias)
+func (_m *User) Posts(ctx context.Context) (result []*Post, err error) {
+	if fc := graphql.GetFieldContext(ctx); fc != nil && fc.Field.Alias != "" {
+		result, err = _m.NamedPosts(graphql.GetFieldContext(ctx).Field.Alias)
+	} else {
+		result, err = _m.Edges.PostsOrErr()
+	}
 	if IsNotLoaded(err) {
-		result, err = u.QueryPosts().All(ctx)
+		result, err = _m.QueryPosts().All(ctx)
 	}
 	return result, err
 }
