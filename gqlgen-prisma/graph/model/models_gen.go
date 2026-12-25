@@ -9,6 +9,9 @@ type Post struct {
 	Author  *User  `json:"author"`
 }
 
+type Query struct {
+}
+
 type User struct {
 	ID    string  `json:"id"`
 	Name  string  `json:"name"`

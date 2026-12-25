@@ -1,0 +1,23 @@
+openapi: 3.2.0
+info:
+    title: The virtual wine cellar
+    description: A simple goa service
+    version: 0.0.1
+servers:
+    - url: http://localhost:80
+      name: svc
+      description: Default server for svc
+paths:
+    /timeline/public:
+        get:
+            tags:
+                - twitter-clone
+            summary: publicTimeline twitter-clone
+            operationId: twitter-clone#publicTimeline
+            responses:
+                "200":
+                    description: OK response.
+components: {}
+tags:
+    - name: twitter-clone
+      description: Twitter clone
