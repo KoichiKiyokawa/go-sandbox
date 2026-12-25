@@ -13,7 +13,7 @@ import (
 	"github.com/danielgtaylor/huma/v2/humacli"
 	"github.com/go-chi/chi/v5"
 	_ "github.com/mattn/go-sqlite3"
-	"github.com/samber/do"
+	"github.com/samber/do/v2"
 )
 
 type Options struct {
