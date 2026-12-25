@@ -10,7 +10,7 @@ help: ## Display this help screen
 dev: ## Run the app in development mode
 	docker compose down
 	docker compose up -d
-	DB_URL=$(DB_URL) DB_DEBUG=$(DB_DEBUG) go run github.com/cosmtrek/air --build.cmd="make build"
+	DB_URL=$(DB_URL) DB_DEBUG=$(DB_DEBUG) go run github.com/air-verse/air --build.cmd="make build"
 
 build: ## build the application
 	go build -o tmp/main cmd/api/main.go
@@ -44,5 +44,5 @@ lint: ## run lint
 test: ## run tests
 	make db-exec COMMAND="DROP DATABASE IF EXISTS test;"
 	make db-exec COMMAND="CREATE DATABASE test;"
-	DB_URL=$(TEST_DB_URL) go test -v -cover -coverprofile=tmp/cover.out -json $(TEST_FILES) 2>&1 | go run github.com/haveyoudebuggedit/gotestfmt/v2/cmd/gotestfmt
+	DB_URL=$(TEST_DB_URL) go test -v -cover -coverprofile=tmp/cover.out -json $(TEST_FILES) 2>&1 | go run github.com/gotesttools/gotestfmt/v2/cmd/gotestfmt
 	go tool cover -html=tmp/cover.out -o tmp/cover.html

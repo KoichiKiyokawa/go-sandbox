@@ -4,6 +4,7 @@ package enttest
 
 import (
 	"context"
+
 	"fx-di/ent"
 	// required by schema hooks.
 	_ "fx-di/ent/runtime"
