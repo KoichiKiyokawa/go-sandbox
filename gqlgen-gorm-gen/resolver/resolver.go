@@ -1,6 +1,6 @@
 package resolver
 
-import "gqlgen-prisma/db"
+import "gqlgen-gorm-gen/infra/db/query"
 
 // This file will not be regenerated automatically.
 //
@@ -8,9 +8,9 @@ import "gqlgen-prisma/db"
 
 //go:generate go run github.com/99designs/gqlgen generate
 type Resolver struct {
-	db *db.PrismaClient
+	query *query.Query
 }
 
-func NewResolver(db *db.PrismaClient) *Resolver {
-	return &Resolver{db: db}
+func NewResolver(q *query.Query) *Resolver {
+	return &Resolver{query: q}
 }

@@ -5,6 +5,7 @@ go 1.26.0
 require (
 	github.com/cockroachdb/errors v1.14.0
 	github.com/getkin/kin-openapi v0.154.0
+	github.com/google/uuid v1.6.0
 	github.com/labstack/echo/v5 v5.5.0
 	github.com/mattn/go-sqlite3 v1.14.55
 	github.com/oapi-codegen/echo-v5-middleware v0.3.0
@@ -18,7 +19,6 @@ require (
 	github.com/getsentry/sentry-go v0.46.0 // indirect
 	github.com/go-openapi/jsonpointer v1.0.2 // indirect
 	github.com/gogo/protobuf v1.3.2 // indirect
-	github.com/google/uuid v1.6.0 // indirect
 	github.com/gorilla/mux v1.8.1 // indirect
 	github.com/kr/pretty v0.3.1 // indirect
 	github.com/kr/text v0.2.0 // indirect

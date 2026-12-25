@@ -1,14 +1,14 @@
-module gqlgen-prisma
+module gqlgen-gorm-gen
 
 go 1.26.0
 
 require (
 	github.com/99designs/gqlgen v0.17.98
-	github.com/steebchen/prisma-client-go v0.47.0
 	github.com/vektah/gqlparser/v2 v2.5.67
 	gorm.io/driver/sqlite v1.4.3
 	gorm.io/gen v0.3.29
 	gorm.io/gorm v1.25.12
+	gorm.io/plugin/dbresolver v1.5.3
 )
 
 require (
@@ -33,5 +33,4 @@ require (
 	gorm.io/datatypes v1.2.4 // indirect
 	gorm.io/driver/mysql v1.5.7 // indirect
 	gorm.io/hints v1.1.0 // indirect
-	gorm.io/plugin/dbresolver v1.5.3 // indirect
 )

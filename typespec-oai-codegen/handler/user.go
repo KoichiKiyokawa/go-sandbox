@@ -7,6 +7,7 @@ import (
 	"typespec-oai-codegen/generated/db"
 
 	"github.com/cockroachdb/errors"
+	"github.com/google/uuid"
 )
 
 // UserServiceList implements generated.StrictServerInterface.
@@ -45,6 +46,7 @@ func convertUser(user db.User) generated.User {
 // UserServiceCreate implements generated.StrictServerInterface.
 func (h *handler) UserServiceCreate(ctx context.Context, request generated.UserServiceCreateRequestObject) (generated.UserServiceCreateResponseObject, error) {
 	created, err := h.queries.CreateUser(ctx, db.CreateUserParams{
+		ID:    uuid.NewString(),
 		Name:  request.Body.Name,
 		Email: request.Body.Email,
 	})
