@@ -23,8 +23,8 @@ func TestFindOne(t *testing.T) {
 			Name:  "user1",
 			Email: "user1@example.com",
 		}
-		assert.Equal(t, want, got)
-		assert.Equal(t, nil, err)
+		assert.NoError(t, err)
+		assert.Equal(t, want, convertUser(got))
 	})
 }
 
@@ -42,7 +42,11 @@ func TestFindAll(t *testing.T) {
 			{ID: 2, Name: "user2", Email: "user2@example.com"},
 			{ID: 3, Name: "user3", Email: "user3@example.com"},
 		}
-		assert.Equal(t, want, got)
-		assert.Equal(t, nil, err)
+		assert.NoError(t, err)
+		users := make([]*ent.User, len(got))
+		for i, u := range got {
+			users[i] = convertUser(u)
+		}
+		assert.Equal(t, want, users)
 	})
 }
