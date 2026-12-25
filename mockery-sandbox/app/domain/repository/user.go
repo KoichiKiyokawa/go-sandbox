@@ -5,7 +5,7 @@ import (
 	"mockery-sandbox/app/domain/model"
 )
 
-//go:generate go run github.com/vektra/mockery/v2 --name UserRepository
+//go:generate go run github.com/vektra/mockery/v3
 type UserRepository interface {
 	FindAll(ctx context.Context) ([]*model.User, error)
 }
