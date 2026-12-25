@@ -2,4 +2,4 @@ FROM golang:1.27.5-alpine
 WORKDIR /app
 COPY . .
 RUN apk update && apk --no-cache add git make gcc && go mod tidy
-CMD go run github.com/cosmtrek/air --build.cmd="make build"
+CMD go run github.com/air-verse/air --build.cmd="make build"

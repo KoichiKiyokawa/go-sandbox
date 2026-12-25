@@ -2,9 +2,10 @@ openapi: 3.0.3
 info:
     title: The virtual wine cellar
     description: A simple goa service
-    version: "1.0"
+    version: 0.0.1
 servers:
-    - url: http://localhost:8080
+    - url: http://localhost:80
+      description: Default server for svc
 paths:
     /timeline/public:
         get:
