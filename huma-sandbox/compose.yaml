@@ -1,8 +1,8 @@
 services:
   rdb:
-    image: postgres:15
+    image: postgres:18
     volumes:
-      - rdb-data:/var/lib/postgresql/data
+      - rdb-data:/var/lib/postgresql
     environment:
       # POSTGRES_DB: postgres
       POSTGRES_USER: postgres
