@@ -1,30 +1,56 @@
+version: "2"
 linters:
-    enable-all: true
-    disable:
-      - depguard # too match for simple structure like this project.
-      - goimports # conflict with gofumpt
-      - gci # conflict with gofumpt
-      - mnd # I think not all magic number is bad. For example, magic number with comment is ok.
-linters-settings:
-  godot:
-    period: false
-    capital: false
-    check-all: false
-  exhaustruct:
-    exclude:
-      - '.+/huma/v2\.Operation'
-  tagalign:
-    order: [json, query, header, cookie]
-  revive:
-    enable-all-rules: true
-    ignore-generated-header: true
-    rules:
-      - name: add-constant # same as mnd
-        disabled: true
-      - name: unexported-return # I think unexported return is ok.
-        disabled: true
-      - name: line-length-limit
-        arguments: [120]
-      - name: nested-structs # I think nested struct is ok.
-        disabled: true
-
+  default: all
+  disable:
+    - depguard # too match for simple structure like this project.
+    - exhaustruct # replaced by exhaustruct_v5 in v2.
+    - mnd # I think not all magic number is bad. For example, magic number with comment is ok.
+  settings:
+    exhaustruct_v5:
+      ignore-patterns:
+        - .+/huma/v2\.(Operation|Response)
+    godot:
+      capital: false
+      period: false
+    revive:
+      enable-all-rules: true
+      rules:
+        - name: add-constant # same as mnd
+          disabled: true
+        - name: unexported-return # I think unexported return is ok.
+          disabled: true
+        - name: line-length-limit
+          arguments:
+            - 120
+        - name: nested-structs # I think nested struct is ok.
+          disabled: true
+    tagalign:
+      order:
+        - json
+        - query
+        - header
+        - cookie
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+formatters:
+  enable:
+    - gofmt
+    - gofumpt
+  settings:
+    gofumpt:
+      module-path: huma-sandbox
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$

@@ -18,7 +18,7 @@ func RegisterPostHandlers(api huma.API, db *sql.DB) {
 		Path:        "/posts",
 		Description: "List all posts (optionally with filtering)",
 		Responses: map[string]*huma.Response{
-			"500": {Description: "Internal server error"},
+			"500": {Description: descInternalServerError},
 		},
 		Tags: []string{"posts"},
 	}, postHandler.FindPostList)
@@ -28,7 +28,7 @@ func RegisterPostHandlers(api huma.API, db *sql.DB) {
 		Path:        "/users/{id}/posts",
 		Description: "List all posts of a user",
 		Responses: map[string]*huma.Response{
-			"500": {Description: "Internal server error"},
+			"500": {Description: descInternalServerError},
 		},
 		Tags: []string{"posts"},
 	}, postHandler.FindPostListByUserID)
