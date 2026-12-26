@@ -16,6 +16,7 @@ type FindUserListFilter struct {
 }
 
 func (s *Storage) FindUserList(ctx context.Context, filter FindUserListFilter) ([]domain.User, error) {
+	//nolint:unqueryvet // the model maps every column of the users table
 	query := qb.SELECT(table.Users.AllColumns).FROM(table.Users)
 
 	if filter.Name != nil {
@@ -23,7 +24,9 @@ func (s *Storage) FindUserList(ctx context.Context, filter FindUserListFilter) (
 	}
 
 	var dest []model.Users
-	if err := query.QueryContext(ctx, s.db, &dest); err != nil {
+
+	err := query.QueryContext(ctx, s.db, &dest)
+	if err != nil {
 		return nil, errtrace.Wrap(err)
 	}
 
@@ -35,12 +38,15 @@ func (s *Storage) FindUserList(ctx context.Context, filter FindUserListFilter) (
 	return users, nil
 }
 
-func (s *Storage) FindUser(ctx context.Context, id string) (*domain.User, error) {
+func (s *Storage) FindUser(ctx context.Context, userID string) (*domain.User, error) {
 	var dest model.Users
-	if err := qb.SELECT(table.Users.AllColumns).
+
+	//nolint:unqueryvet // the model maps every column of the users table
+	err := qb.SELECT(table.Users.AllColumns).
 		FROM(table.Users).
-		WHERE(table.Users.ID.EQ(qb.String(id))).
-		QueryContext(ctx, s.db, &dest); err != nil {
+		WHERE(table.Users.ID.EQ(qb.String(userID))).
+		QueryContext(ctx, s.db, &dest)
+	if err != nil {
 		return nil, errtrace.Wrap(err)
 	}
 
@@ -53,11 +59,14 @@ func (s *Storage) CreateUser(ctx context.Context, user domain.User) (*domain.Use
 	input := domain.FromUserDomainToModel(user)
 
 	var dest model.Users
-	if err := table.Users.
+
+	//nolint:unqueryvet // the model maps every column of the users table
+	err := table.Users.
 		INSERT(table.Users.AllColumns).
 		MODEL(input).
 		RETURNING(table.Users.AllColumns).
-		QueryContext(ctx, s.db, &dest); err != nil {
+		QueryContext(ctx, s.db, &dest)
+	if err != nil {
 		return nil, errtrace.Wrap(err)
 	}
 
@@ -70,12 +79,15 @@ func (s *Storage) UpdateUser(ctx context.Context, user domain.User) (*domain.Use
 	input := domain.FromUserDomainToModel(user)
 
 	var dest model.Users
-	if err := table.Users.
+
+	//nolint:unqueryvet // the model maps every column of the users table
+	err := table.Users.
 		UPDATE(table.Users.EXCLUDED.CreatedAt, table.Users.EXCLUDED.UpdatedAt).
 		SET(input).
 		WHERE(table.Users.ID.EQ(qb.String(input.ID))).
 		RETURNING(table.Users.AllColumns).
-		QueryContext(ctx, s.db, &dest); err != nil {
+		QueryContext(ctx, s.db, &dest)
+	if err != nil {
 		return nil, errtrace.Wrap(err)
 	}
 

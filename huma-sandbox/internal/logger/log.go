@@ -25,6 +25,7 @@ type humaContext huma.Context
 
 type statusAwareContext struct {
 	humaContext
+
 	requestBody []byte
 	bodyWriter  *bytes.Buffer
 }

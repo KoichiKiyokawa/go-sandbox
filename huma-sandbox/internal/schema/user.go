@@ -20,30 +20,30 @@ func RegisterUserHandlers(api huma.API, db *sql.DB) {
 		Description: "List all users",
 		Responses: map[string]*huma.Response{
 			// "200": {Description: "Success"},
-			"500": {Description: "Internal server error"},
+			"500": {Description: descInternalServerError},
 		},
-		Tags: []string{"users"},
+		Tags: []string{tagUsers},
 	}, userHandler.FindUserList)
 
 	huma.Register(api, huma.Operation{
 		Method:      http.MethodGet,
 		Path:        "/users/{id}",
 		Description: "Get a user by ID",
-		Tags:        []string{"users"},
+		Tags:        []string{tagUsers},
 	}, userHandler.FindUser)
 
 	huma.Register(api, huma.Operation{
 		Method:      http.MethodPost,
 		Path:        "/users",
 		Description: "Create a new user",
-		Tags:        []string{"users"},
+		Tags:        []string{tagUsers},
 	}, userHandler.CreateUser)
 
 	huma.Register(api, huma.Operation{
 		Method:      http.MethodGet,
 		Path:        "/me",
 		Description: "Get the current user",
-		Tags:        []string{"users"},
+		Tags:        []string{tagUsers},
 		Middlewares: huma.Middlewares{middleware.AuthMiddleware},
 	}, userHandler.FindCurrentUser)
 }

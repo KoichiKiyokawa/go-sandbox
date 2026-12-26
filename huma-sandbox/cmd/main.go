@@ -31,7 +31,7 @@ func main() {
 		schema.RegisterUserHandlers(api, db)
 		schema.RegisterPostHandlers(api, db)
 
-		//nolint:exhaustruct
+		//nolint:exhaustruct_v5
 		server := http.Server{
 			Addr:              fmt.Sprintf("127.0.0.1:%d", options.Port),
 			Handler:           mux,
@@ -40,7 +40,8 @@ func main() {
 
 		// Tell the CLI how to start your router.
 		hooks.OnStart(func() {
-			if err := server.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
+			err := server.ListenAndServe()
+			if !errors.Is(err, http.ErrServerClosed) {
 				must(err)
 			}
 		})

@@ -19,9 +19,9 @@ func NewPostHandler(s *storage.Storage) *postHandler {
 // --------------------------
 
 type PostResponseBody struct {
-	ID    string `json:"id" doc:"post id"`
+	ID    string `json:"id"    doc:"post id"`
 	Title string `json:"title" doc:"post title"`
-	Body  string `json:"body" doc:"post body"`
+	Body  string `json:"body"  doc:"post body"`
 }
 
 type PostListResponse struct {
@@ -32,13 +32,13 @@ type PostListResponse struct {
 // handler funcs
 // --------------------------
 
-func (h *postHandler) FindPostList(ctx context.Context, input *struct{}) (*PostListResponse, error) {
-	return nil, nil
+func (*postHandler) FindPostList(_ context.Context, _ *struct{}) (*PostListResponse, error) {
+	return nil, nil //nolint:nilnil // stub, not implemented yet
 }
 
-func (h *postHandler) FindPostListByUserID(ctx context.Context, input *struct {
-	UserID string `path:"id" doc:"user id"`
+func (*postHandler) FindPostListByUserID(_ context.Context, _ *struct {
+	UserID string `doc:"user id" path:"id"`
 },
 ) (*PostListResponse, error) {
-	return nil, nil
+	return nil, nil //nolint:nilnil // stub, not implemented yet
 }

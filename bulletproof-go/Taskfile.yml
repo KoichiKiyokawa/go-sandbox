@@ -7,7 +7,7 @@ tasks:
 
   dev: go run cmd/api/main.go
 
-  lint: go run github.com/golangci/golangci-lint/cmd/golangci-lint run
+  lint: go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint run
 
   di:
     desc: "Generate DI with wire"

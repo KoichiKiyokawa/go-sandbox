@@ -21,7 +21,7 @@ func (u User) AutoGenerateNicknameFromOriginalName() User {
 	return u
 }
 
-// getters
+// GetID returns the user ID.
 func (u User) GetID() userID {
 	return u.id
 }
