@@ -9,7 +9,7 @@ require (
 	github.com/labstack/echo/v5 v5.5.0
 	github.com/mattn/go-sqlite3 v1.14.55
 	github.com/oapi-codegen/echo-v5-middleware v0.3.0
-	github.com/oapi-codegen/runtime v1.10.0
+	github.com/oapi-codegen/runtime v1.10.1
 )
 
 require (
